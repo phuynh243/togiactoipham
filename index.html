@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thông báo thời hạn giải quyết vụ việc</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: radial-gradient(
+                ellipse at top, #500000, #080808 70%
+            );
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 850px;
+            padding: 30px;
+            background: #141414;
+            border: 2px solid #e52222;
+            border-radius: 20px;
+            box-shadow: 0 0 40px #ff000033;
+            text-align: center;
+        }
+
+        .warning-icon {
+            font-size: 65px;
+            animation: pulse 1.5s infinite;
+        }
+
+        h1 {
+            color: #ff3939;
+            font-size: 32px;
+            text-transform: uppercase;
+            line-height: 1.4;
+        }
+
+        .description {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #eeeeee;
+        }
+
+        .deadline {
+            color: #ffcc00;
+            font-size: 23px;
+            font-weight: bold;
+            margin: 25px 0;
+        }
+
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 30px 0;
+        }
+
+        .time-unit {
+            background: linear-gradient(
+                145deg, #d50000, #680000
+            );
+            border: 1px solid #ff4545;
+            padding: 20px 8px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px #00000080;
+        }
+
+        .time-number {
+            display: block;
+            font-size: 48px;
+            font-weight: bold;
+        }
+
+        .time-label {
+            display: block;
+            margin-top: 10px;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .notice {
+            padding: 20px;
+            background: #211111;
+            border-left: 5px solid #ff3333;
+            border-radius: 8px;
+            text-align: left;
+            line-height: 1.8;
+        }
+
+        .notice h2 {
+            color: #ff4444;
+            font-size: 20px;
+        }
+
+        .notice li {
+            margin-bottom: 10px;
+        }
+
+        .evidence {
+            margin-top: 25px;
+            padding: 20px;
+            border: 1px solid #444;
+            border-radius: 12px;
+            background: #1c1c1c;
+        }
+
+        .evidence h2 {
+            color: #ffcc00;
+        }
+
+        .status {
+            padding: 15px;
+            margin-top: 20px;
+            background: #302400;
+            border: 1px solid #ffcc00;
+            color: #ffcc00;
+            font-weight: bold;
+            border-radius: 10px;
+        }
+
+        .expired {
+            grid-column: 1 / -1;
+            background: #a00000;
+            padding: 25px;
+            border-radius: 12px;
+            font-size: 25px;
+            font-weight: bold;
+            animation: pulse 1.5s infinite;
+        }
+
+        footer {
+            color: #999;
+            font-size: 13px;
+            margin-top: 30px;
+            line-height: 1.6;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.65;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 18px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            .description {
+                font-size: 15px;
+            }
+
+            .time-number {
+                font-size: 30px;
+            }
+
+            .time-label {
+                font-size: 11px;
+            }
+
+            .countdown {
+                gap: 6px;
+            }
+
+            .deadline {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <div class="warning-icon">🚨</div>
+
+        <h1>
+            Thông báo thời hạn giải quyết vụ việc
+        </h1>
+
+        <p class="description">
+            Yêu cầu hoàn trả đầy đủ số tiền liên quan
+            đến các giao dịch mua bán điện thoại
+            có dấu hiệu lừa đảo, chiếm đoạt tài sản.
+        </p>
+
+        <div class="deadline">
+            HẠN CUỐI: 23H59 - 01/12/2026
+        </div>
+
+        <h3>THỜI GIAN CÒN LẠI</h3>
+
+        <div class="countdown" id="countdown">
+
+            <div class="time-unit">
+                <span class="time-number" id="days">00</span>
+                <span class="time-label">Ngày</span>
+            </div>
+
+            <div class="time-unit">
+                <span class="time-number" id="hours">00</span>
+                <span class="time-label">Giờ</span>
+            </div>
+
+            <div class="time-unit">
+                <span class="time-number" id="minutes">00</span>
+                <span class="time-label">Phút</span>
+            </div>
+
+            <div class="time-unit">
+                <span class="time-number" id="seconds">00</span>
+                <span class="time-label">Giây</span>
+            </div>
+
+        </div>
+
+        <div class="notice">
+
+            <h2>⚠️ THÔNG BÁO</h2>
+
+            <p>
+                Nếu hết thời hạn ngày 01/12/2026
+                mà vụ việc vẫn chưa được giải quyết,
+                hồ sơ và các bằng chứng liên quan
+                sẽ được chuyển đến cơ quan công an
+                để xác minh, xử lý theo quy định pháp luật.
+            </p>
+
+            <ul>
+                <li>Tổng hợp lịch sử chuyển khoản.</li>
+                <li>Lưu trữ toàn bộ tin nhắn giao dịch.</li>
+                <li>Thu thập chứng cứ từ những người bị hại.</li>
+                <li>Hoàn thiện hồ sơ và đơn tố giác.</li>
+            </ul>
+
+        </div>
+
+<div class="evidence">
+
+    <h2>📁 HỒ SƠ VÀ BẰNG CHỨNG</h2>
+
+    <img src="images/dochiquoc.png"
+         alt="Hình ảnh bằng chứng"
+         style="width: 100%;
+                height: auto;
+                border-radius: 12px;
+                margin: 15px 0;
+                border: 1px solid #ff3333;">
+
+    <p>
+        Anh em trong nghề có giao dịch tương tự
+        vui lòng lưu giữ bằng chứng và phối hợp
+        trình báo cơ quan công an.
+    </p>
+
+</div>
+
+        <div class="status" id="status">
+            ⏳ ĐANG CHỜ GIẢI QUYẾT VỤ VIỆC
+        </div>
+
+        <footer>
+            Ngày thông báo: 01/12/2026.
+            <br>
+            Vụ việc cần được cơ quan có thẩm quyền
+            xác minh và kết luận.
+        </footer>
+
+    </main>
+
+    <script>
+
+        const targetDate = new Date(
+            "2026-12-01T23:59:59+07:00"
+        ).getTime();
+
+        let timer;
+
+        function updateCountdown() {
+
+            const now = Date.now();
+            const timeLeft = targetDate - now;
+
+            if (timeLeft <= 0) {
+
+                document.getElementById("countdown").innerHTML =
+                    `<div class="expired">
+                        🚨 ĐÃ HẾT THỜI HẠN GIẢI QUYẾT!
+                    </div>`;
+
+                const status = document.getElementById("status");
+
+                status.innerHTML =
+                    "ĐÃ HẾT THỜI HẠN - CẦN KIỂM TRA TÌNH TRẠNG VÀ HOÀN THIỆN HỒ SƠ TRÌNH BÁO";
+
+                status.style.background = "#680000";
+                status.style.color = "#ffffff";
+                status.style.borderColor = "#ff3333";
+
+                clearInterval(timer);
+
+                return;
+            }
+
+            const days = Math.floor(
+                timeLeft / (1000 * 60 * 60 * 24)
+            );
+
+            const hours = Math.floor(
+                (timeLeft / (1000 * 60 * 60)) % 24
+            );
+
+            const minutes = Math.floor(
+                (timeLeft / (1000 * 60)) % 60
+            );
+
+            const seconds = Math.floor(
+                (timeLeft / 1000) % 60
+            );
+
+            document.getElementById("days").textContent =
+                String(days).padStart(2, "0");
+
+            document.getElementById("hours").textContent =
+                String(hours).padStart(2, "0");
+
+            document.getElementById("minutes").textContent =
+                String(minutes).padStart(2, "0");
+
+            document.getElementById("seconds").textContent =
+                String(seconds).padStart(2, "0");
+        }
+
+        timer = setInterval(updateCountdown, 1000);
+
+        updateCountdown();
+
+    </script>
+
+</body>
+</html>
